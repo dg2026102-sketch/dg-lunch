@@ -9,7 +9,7 @@ import streamlit as st
 # 1. 페이지 기본 설정
 # ==========================================
 st.set_page_config(
-    page_title="오늘 뭐 특식?",
+    page_title="오늘 어떤 특식?",
     page_icon="🍱",
     layout="centered"
 )
@@ -187,7 +187,7 @@ if "hearts" not in st.session_state:
 # 5. 상단 제목
 # ==========================================
 st.markdown(
-    '<div class="main-title">🍱 오늘 뭐 특식?</div>',
+    '<div class="main-title">🍱 오늘 어떤 특식?</div>',
     unsafe_allow_html=True
 )
 
