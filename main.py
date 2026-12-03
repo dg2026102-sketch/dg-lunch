@@ -387,17 +387,22 @@ st.markdown(
 )
 
 
+
 # ==========================================
-# ❄️ 화면에 눈 내리기
+# ❄️ 크고 선명하게 눈 내리기
 # ==========================================
 st.markdown("""
 <style>
 .snowflake {
     position: fixed;
-    top: -10px;
-    color: white;
-    font-size: 20px;
-    text-shadow: 0 0 5px #A8DFFF;
+    top: -50px;
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: bold;
+    text-shadow:
+        0 0 4px #79CFFF,
+        0 0 8px #79CFFF,
+        0 0 12px #FFFFFF;
     pointer-events: none;
     z-index: 999999;
     animation: snowfall linear infinite;
@@ -405,38 +410,28 @@ st.markdown("""
 
 @keyframes snowfall {
     0% {
-        transform: translateY(-10px) rotate(0deg);
+        transform: translateY(-50px) rotate(0deg);
         opacity: 1;
     }
     100% {
         transform: translateY(110vh) rotate(360deg);
-        opacity: 0.2;
+        opacity: 0.9;
     }
 }
 </style>
 
-<div class="snowflake" style="left:5%; animation-duration:8s;">❄</div>
-<div class="snowflake" style="left:15%; animation-duration:12s;">❅</div>
-<div class="snowflake" style="left:25%; animation-duration:9s;">❄</div>
-<div class="snowflake" style="left:35%; animation-duration:14s;">❅</div>
-<div class="snowflake" style="left:45%; animation-duration:10s;">❄</div>
-<div class="snowflake" style="left:55%; animation-duration:13s;">❅</div>
-<div class="snowflake" style="left:65%; animation-duration:8s;">❄</div>
-<div class="snowflake" style="left:75%; animation-duration:11s;">❅</div>
-<div class="snowflake" style="left:85%; animation-duration:9s;">❄</div>
-<div class="snowflake" style="left:95%; animation-duration:12s;">❅</div>
+<div class="snowflake" style="left:3%; animation-duration:6s;">❄</div>
+<div class="snowflake" style="left:10%; animation-duration:9s;">❅</div>
+<div class="snowflake" style="left:18%; animation-duration:7s;">❄</div>
+<div class="snowflake" style="left:26%; animation-duration:11s;">❅</div>
+<div class="snowflake" style="left:34%; animation-duration:8s;">❄</div>
+<div class="snowflake" style="left:42%; animation-duration:10s;">❅</div>
+<div class="snowflake" style="left:50%; animation-duration:6s;">❄</div>
+<div class="snowflake" style="left:58%; animation-duration:9s;">❅</div>
+<div class="snowflake" style="left:66%; animation-duration:7s;">❄</div>
+<div class="snowflake" style="left:74%; animation-duration:11s;">❅</div>
+<div class="snowflake" style="left:82%; animation-duration:8s;">❄</div>
+<div class="snowflake" style="left:90%; animation-duration:10s;">❅</div>
+<div class="snowflake" style="left:97%; animation-duration:7s;">❄</div>
+</div>
 """, unsafe_allow_html=True)
-
-
-   
-
-
-           
-        
-
-
-
-
-   
-   
-
