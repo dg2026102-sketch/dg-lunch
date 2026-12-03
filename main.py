@@ -386,6 +386,48 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+
+# ==========================================
+# ❄️ 화면에 눈 내리기
+# ==========================================
+st.markdown("""
+<style>
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 20px;
+    text-shadow: 0 0 5px #A8DFFF;
+    pointer-events: none;
+    z-index: 999999;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+</style>
+
+<div class="snowflake" style="left:5%; animation-duration:8s;">❄</div>
+<div class="snowflake" style="left:15%; animation-duration:12s;">❅</div>
+<div class="snowflake" style="left:25%; animation-duration:9s;">❄</div>
+<div class="snowflake" style="left:35%; animation-duration:14s;">❅</div>
+<div class="snowflake" style="left:45%; animation-duration:10s;">❄</div>
+<div class="snowflake" style="left:55%; animation-duration:13s;">❅</div>
+<div class="snowflake" style="left:65%; animation-duration:8s;">❄</div>
+<div class="snowflake" style="left:75%; animation-duration:11s;">❅</div>
+<div class="snowflake" style="left:85%; animation-duration:9s;">❄</div>
+<div class="snowflake" style="left:95%; animation-duration:12s;">❅</div>
+""", unsafe_allow_html=True)
+
+
    
 
 
