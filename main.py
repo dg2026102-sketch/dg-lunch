@@ -2,115 +2,11 @@ import streamlit as st
 st.title('강연우의 첫 웹앱!')
 st.write('안녕하세요!🎉')
 
-import streamlit as st
-
-# =====================================
-# 1. 페이지 기본 설정
-# =====================================
-st.set_page_config(
-    page_title="오늘의 급식!",
-    page_icon="💗",
-    layout="centered"
-)
-
-# =====================================
-# 2. 앱 제목과 소개
-# =====================================
-st.title("💗 오늘 급식, 심쿵 한입!")
-st.subheader("🍚 12월 3일(목) 오늘의 점심")
-
-st.markdown(
-    "오늘 급식 메뉴 중 가장 좋아하는 음식은 무엇인가요?\n\n"
-    "마음에 드는 메뉴에 하트를 눌러 인기 메뉴를 만들어 보세요! 💕"
-)
-
-st.divider()
-
-# =====================================
-# 3. 오늘의 급식 메뉴 목록
-# =====================================
-menus = [
-    "친환경잡곡밥",
-    "꿀호떡",
-    "설렁탕",
-    "고등어무조림",
-    "시금치나물",
-    "미트볼데리야끼볶음",
-    "배추김치"
-]
-
-# =====================================
-# 4. 메뉴별 하트 수 초기화
-# =====================================
-# session_state를 이용하면 버튼을 눌러도
-# 현재 접속한 사용자의 하트 수가 유지됩니다.
-if "hearts" not in st.session_state:
-    st.session_state.hearts = {
-        menu: 0 for menu in menus
-    }
-
-# =====================================
-# 5. 메뉴별 하트 버튼 만들기
-# =====================================
-for i, menu in enumerate(menus):
-
-    # 메뉴 이름과 하트 버튼을 한 줄에 배치합니다.
-    col1, col2 = st.columns([4, 1])
-
-    with col1:
-        st.markdown(f"### 🍴 {menu}")
-
-    with col2:
-        # 버튼에 현재 하트 수를 표시합니다.
-        if st.button(
-            f"💗 {st.session_state.hearts[menu]}",
-            key=f"heart_{i}",
-            use_container_width=True
-        ):
-            # 버튼을 누르면 해당 메뉴의 하트가 1 증가합니다.
-            st.session_state.hearts[menu] += 1
-
-            # 변경된 하트 수를 화면에 바로 반영합니다.
-            st.rerun()
-
-    st.divider()
-
-# =====================================
-# 6. 가장 인기 있는 메뉴 확인
-# =====================================
-st.subheader("🏆 현재 인기 메뉴")
-
-# 가장 많은 하트를 받은 메뉴를 찾습니다.
-max_hearts = max(st.session_state.hearts.values())
-
-if max_hearts == 0:
-    st.info("아직 하트를 받은 메뉴가 없어요. 첫 번째 하트를 눌러 주세요! 💗")
-else:
-    # 공동 1위도 모두 표시합니다.
-    winners = [
-        menu for menu, count in st.session_state.hearts.items()
-        if count == max_hearts
-    ]
-
-    for winner in winners:
-        st.success(f"🥇 {winner} - 하트 {max_hearts}개!")
-
-# =====================================
-# 7. 마무리 문구
-# =====================================
-st.divider()
-
-st.markdown(
-    "<h3 style='text-align:center;'>"
-    "맛있는 급식 먹고 행복한 하루 보내요! 💖"
-    "</h3>",
-    unsafe_allow_html=True
-)
 
 import streamlit as st
 
 # ==========================================
-# 1. 페이지 설정
+# 1. 페이지 기본 설정
 # ==========================================
 st.set_page_config(
     page_title="오늘 뭐 특식?",
@@ -124,7 +20,7 @@ st.set_page_config(
 날짜 = "12월 3일(목)"
 특식 = "꿀호떡"
 
-# 메뉴 이름과 이미지 주소
+# 메뉴 이름과 사진 주소
 메뉴 = {
     "친환경잡곡밥": "https://greatsong.github.io/screens/meal/d/c53d23e437.webp",
     "꿀호떡": "https://greatsong.github.io/screens/meal/d/59b516dc57.webp",
@@ -136,7 +32,7 @@ st.set_page_config(
 }
 
 # ==========================================
-# 3. 디자인 CSS
+# 3. 디자인 설정
 # ==========================================
 st.markdown("""
 <style>
@@ -146,7 +42,7 @@ st.markdown("""
     background-color: #FFF8FA;
 }
 
-/* 기본 여백 */
+/* 앱 전체 너비와 여백 */
 .block-container {
     max-width: 760px;
     padding-top: 2rem;
@@ -164,7 +60,7 @@ st.markdown("""
 
 .sub-title {
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     color: #A58A94;
     margin-top: 8px;
     margin-bottom: 25px;
@@ -178,19 +74,19 @@ hr {
 /* 특식 카드 */
 .special-box {
     background: linear-gradient(135deg, #FFD9E6, #FFF0F5);
-    padding: 28px 20px;
+    padding: 30px 20px;
     border-radius: 24px;
     text-align: center;
     border: 1px solid #FFC5D8;
-    box-shadow: 0 5px 18px rgba(231, 84, 128, 0.12);
+    box-shadow: 0 5px 18px rgba(231, 84, 128, 0.13);
     margin-bottom: 15px;
 }
 
 .special-badge {
-    background: #FFFFFF;
+    background: white;
     color: #E75480;
     display: inline-block;
-    padding: 7px 17px;
+    padding: 7px 18px;
     border-radius: 30px;
     font-size: 13px;
     font-weight: bold;
@@ -200,7 +96,7 @@ hr {
     color: #C43D70;
     font-size: 30px;
     font-weight: 900;
-    margin: 15px 0 8px 0;
+    margin: 15px 0;
 }
 
 .special-desc {
@@ -214,42 +110,57 @@ hr {
     font-weight: 900;
     color: #6B4655;
     margin-top: 25px;
-    margin-bottom: 15px;
+    margin-bottom: 5px;
 }
 
 /* 메뉴 카드 */
-div[data-testid="stHorizontalBlock"] {
-    align-items: center;
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border: 1px solid #F6DFE7;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(190, 120, 145, 0.06);
+    padding: 5px;
+    margin-bottom: 10px;
 }
 
-/* 버튼 */
+/* 메뉴 사진 */
+div[data-testid="stImage"] img {
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+/* 버튼 디자인 */
 div.stButton > button {
-    border-radius: 15px;
+    border-radius: 14px;
     border: 1px solid #F4C6D5;
-    background: white;
+    background-color: #FFF8FA;
     color: #E75480;
     font-weight: bold;
     transition: 0.2s;
 }
 
 div.stButton > button:hover {
-    background: #FFE8F0;
+    background-color: #FFE8F0;
     color: #D6336C;
     border-color: #EFA4BD;
 }
 
-/* 이미지 */
-div[data-testid="stImage"] img {
-    border-radius: 15px;
+/* 특식 글씨 */
+.special-label {
+    color: #E75480;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-/* 인기 메뉴 안내 */
-.rank-box {
+/* 인기 메뉴 카드 */
+.rank-card {
     background: white;
-    padding: 15px;
-    border-radius: 16px;
+    padding: 14px 18px;
+    border-radius: 15px;
     border: 1px solid #F5DCE5;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
+    color: #704D5B;
+    font-weight: bold;
 }
 
 /* 하단 문구 */
@@ -257,7 +168,7 @@ div[data-testid="stImage"] img {
     text-align: center;
     color: #D77C9B;
     font-size: 14px;
-    padding: 20px;
+    padding: 20px 5px;
 }
 
 </style>
@@ -266,13 +177,14 @@ div[data-testid="stImage"] img {
 # ==========================================
 # 4. 하트 수 초기화
 # ==========================================
+# 각 메뉴의 하트 수를 처음에는 0으로 설정합니다.
 if "hearts" not in st.session_state:
     st.session_state.hearts = {
         name: 0 for name in 메뉴
     }
 
 # ==========================================
-# 5. 앱 제목
+# 5. 상단 제목
 # ==========================================
 st.markdown(
     '<div class="main-title">🍱 오늘 뭐 특식?</div>',
@@ -284,14 +196,22 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+st.divider()
+
 # ==========================================
-# 6. 오늘의 특식 카드
+# 6. 오늘의 특식 소개
 # ==========================================
 st.markdown(
     f"""
     <div class="special-box">
-        <div class="special-badge">⭐ TODAY'S SPECIAL ⭐</div>
-        <div class="special-name">💗 {특식} 💗</div>
+        <div class="special-badge">
+            ⭐ TODAY'S SPECIAL ⭐
+        </div>
+
+        <div class="special-name">
+            💗 {특식} 💗
+        </div>
+
         <div class="special-desc">
             오늘 가장 기대되는 특별한 메뉴!
         </div>
@@ -312,44 +232,44 @@ with col2:
         st.session_state.hearts[특식] += 1
         st.rerun()
 
+st.divider()
+
 # ==========================================
-# 7. 오늘의 메뉴 목록
+# 7. 오늘의 급식 메뉴
 # ==========================================
 st.markdown(
     '<div class="section-title">🍚 오늘의 급식 메뉴</div>',
     unsafe_allow_html=True
 )
 
-st.caption("마음에 드는 메뉴에 하트를 눌러주세요!")
+st.caption("마음에 드는 메뉴에 하트를 눌러주세요! 💕")
 
+# 메뉴를 하나씩 카드 형태로 보여줍니다.
 for i, (name, image_url) in enumerate(메뉴.items()):
 
-    # 메뉴마다 카드처럼 보이도록 구성합니다.
     with st.container(border=True):
 
-        col1, col2, col3 = st.columns([1.1, 3.2, 1.2])
+        # 사진, 메뉴 이름, 하트 버튼을 가로로 배치합니다.
+        col1, col2, col3 = st.columns([1.2, 3.5, 1.3])
 
         # 메뉴 사진
         with col1:
             st.image(image_url, width=75)
 
-        # 메뉴 이름
+        # 메뉴 이름과 특식 표시
         with col2:
-            st.markdown("<div style='height:8px'></div>",
+            st.markdown("<div style='height:8px;'></div>",
                         unsafe_allow_html=True)
 
-            st.markdown(
-                f"**{name}**"
-            )
+            st.markdown(f"**{name}**")
 
             if name == 특식:
                 st.markdown(
-                    "<span style='color:#E75480; font-size:12px; font-weight:bold;'>"
-                    "⭐ 오늘의 특식</span>",
+                    '<div class="special-label">⭐ 오늘의 특식!</div>',
                     unsafe_allow_html=True
                 )
 
-        # 하트 버튼
+        # 메뉴별 하트 버튼
         with col3:
             if st.button(
                 f"💗 {st.session_state.hearts[name]}",
@@ -360,37 +280,65 @@ for i, (name, image_url) in enumerate(메뉴.items()):
                 st.rerun()
 
 # ==========================================
-# 8. 인기 메뉴 순위
+# 8. 오늘의 인기 메뉴 순위
 # ==========================================
+st.divider()
+
 st.markdown(
     '<div class="section-title">🏆 오늘의 인기 메뉴</div>',
     unsafe_allow_html=True
 )
 
+st.caption("하트를 가장 많이 받은 메뉴를 확인해 보세요!")
+
+# 하트가 많은 순서대로 메뉴를 정렬합니다.
 순위 = sorted(
     st.session_state.hearts.items(),
     key=lambda x: x[1],
     reverse=True
 )
 
+# 아직 투표가 없는 경우
 if max(st.session_state.hearts.values()) == 0:
-    st.info("아직 하트가 없어요! 첫 번째 투표자가 되어 보세요 💗")
+
+    st.info(
+        "아직 하트가 없어요! 💗\n\n"
+        "가장 좋아하는 메뉴에 첫 번째 하트를 눌러주세요!"
+    )
 
 else:
-    for i, (name, count) in enumerate(순위[:3]):
 
-        if count > 0:
+    # 하트를 받은 메뉴 중 상위 3개를 표시합니다.
+    인기메뉴 = [
+        (name, count)
+        for name, count in 순위
+        if count > 0
+    ][:3]
 
-            if i == 0:
-                st.success(f"🥇 1위  {name}  ·  💗 {count}개")
+    for i, (name, count) in enumerate(인기메뉴):
 
-            elif i == 1:
-                st.info(f"🥈 2위  {name}  ·  💗 {count}개")
+        if i == 0:
+            아이콘 = "🥇"
+            순위이름 = "1위"
+        elif i == 1:
+            아이콘 = "🥈"
+            순위이름 = "2위"
+        else:
+            아이콘 = "🥉"
+            순위이름 = "3위"
 
-            elif i == 2:
-                st.markdown(
-                    f"🥉 3위  **{name}**  ·  💗 {count}개"
-                )
+        st.markdown(
+            f"""
+            <div class="rank-card">
+                {아이콘} {순위이름}
+                &nbsp;&nbsp; {name}
+                <span style="float:right; color:#E75480;">
+                    💗 {count}개
+                </span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
 # ==========================================
 # 9. 하단 마무리
@@ -400,9 +348,10 @@ st.divider()
 st.markdown(
     """
     <div class="footer">
-        <div style="font-size:25px;">💕 🍓 💕</div>
-        <b>오늘도 맛있는 급식 먹고 행복한 하루!</b>
+        <div style="font-size:27px;">💕 🍓 💕</div>
         <br>
+        <b>오늘도 맛있는 급식 먹고 행복한 하루!</b>
+        <br><br>
         <span style="font-size:12px;">
             내일의 급식도 기대해 주세요 :)
         </span>
