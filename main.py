@@ -229,7 +229,7 @@ st.markdown("""
     <div class="special-badge">⭐ 오늘의 특별한 메뉴 ⭐</div>
     <div class="special-name">💗 미트볼데리야끼볶음 💗</div>
     <div class="special-desc">
-        🍖 달콤짭짤한 데리야끼 소스와 미트볼의 만남!<br>
+        🍖 달콤짭짤한 데리야끼 소스와 미트볼!<br>
         오늘의 또 다른 기대 메뉴!
     </div>
 </div>
