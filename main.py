@@ -218,7 +218,7 @@ st.markdown("""
     <div class="special-name">💗 꿀호떡 💗</div>
     <div class="special-desc">
         🍯 달콤하고 따뜻한 꿀호떡!<br>
-        오늘 급식에서 놓치면 아쉬운 메뉴!
+        
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -230,7 +230,7 @@ st.markdown("""
     <div class="special-name">💗 미트볼데리야끼볶음 💗</div>
     <div class="special-desc">
         🍖 달콤짭짤한 데리야끼 소스와 미트볼!<br>
-        오늘의 또 다른 기대 메뉴!
+        
     </div>
 </div>
 """, unsafe_allow_html=True)
