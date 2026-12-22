@@ -1,124 +1,455 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎄 당곡고 크리스마스 급식</title>
-  <style>
-    :root {
-      --red: #c62832;
-      --green: #165b3a;
-      --cream: #fffaf0;
-      --gold: #f2c14e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 72px 16px 32px;
-      font-family: system-ui, "Malgun Gothic", sans-serif;
-      color: #3b2a20;
-      background: linear-gradient(#0b2545, #134e5e);
-    }
-    /* 사탕지팡이 테두리 */
-    .frame {
-      position: relative;
-      width: 100%;
-      max-width: 410px;
-      padding: 12px;
-      border-radius: 32px;
-      background: repeating-linear-gradient(45deg,
-        var(--red) 0 14px, #fff 14px 28px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
-    }
-    .hat {
-      position: absolute;
-      top: -58px;
-      left: -8px;
-      width: 120px;
-      transform: rotate(-18deg);
-      pointer-events: none;
-    }
-    main {
-      padding: 36px 22px 26px;
-      background: var(--cream);
-      border: 3px solid var(--gold);
-      border-radius: 22px;
-      text-align: center;
-    }
-    .school {
-      margin: 0;
-      font-weight: bold;
-      color: var(--green);
-    }
-    h1 {
-      margin: 6px 0 18px;
-      font-size: 1.6rem;
-      color: var(--red);
-    }
-    label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    input {
-      padding: 10px 18px;
-      font: inherit;
-      color: #fff;
-      color-scheme: dark;
-      background: var(--green);
-      border: 3px solid var(--gold);
-      border-radius: 999px;
-    }
-    #message { margin: 22px 0 0; }
-    ul {
-      list-style: none;
-      margin: 22px 0 0;
-      padding: 0;
-    }
-    li {
-      margin-bottom: 8px;
-      padding: 11px 12px;
-      background: #fff;
-      border: 2px dashed var(--green);
-      border-radius: 14px;
-    }
-    li::before { content: "🎁 "; }
-    li:nth-child(even) { border-color: var(--red); }
-    li:nth-child(even)::before { content: "🎄 "; }
-    #calorie {
-      display: inline-block;
-      margin: 12px 0 0;
-      padding: 8px 18px;
-      font-weight: bold;
-      color: #fff;
-      background: var(--red);
-      border-radius: 999px;
-    }
-    #message:empty, #menu:empty, #calorie:empty { display: none; }
-    .snow {
-      position: fixed;
-      top: -30px;
-      color: #fff;
-      pointer-events: none;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      to { transform: translate(40px, 110vh) rotate(360deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .snow { display: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>당곡고등학교 크리스마스 급식</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 55px 16px 40px;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  color: #38434a;
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff 0, transparent 35%),
+    linear-gradient(145deg, #f5faff, #edf4f8, #fffafa);
+  overflow-x: hidden;
+}
+
+/* 눈 내리는 배경 */
+.snow {
+  position: fixed;
+  top: -15px;
+  z-index: 10;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 0 5px #b9d9ed;
+  pointer-events: none;
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.8; }
+  100% {
+    transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 메인 영역 */
+main {
+  position: relative;
+  max-width: 430px;
+  margin: 35px auto 0;
+  padding: 35px 25px 28px;
+  background: rgba(255,255,255,0.91);
+  border: 1px solid #ffffff;
+  border-radius: 28px;
+  box-shadow:
+    0 12px 40px rgba(120, 153, 175, 0.13),
+    0 3px 10px rgba(255,255,255,0.9);
+  text-align: center;
+}
+
+/* 산타 모자 */
+.hat {
+  position: absolute;
+  top: -47px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-12deg);
+  width: 76px;
+  height: 62px;
+  z-index: 2;
+}
+
+.hat-top {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  width: 55px;
+  height: 49px;
+  background: linear-gradient(140deg, #ed686d, #c92e43);
+  clip-path: polygon(0 100%, 100% 100%, 78% 0);
+  border-radius: 8px;
+}
+
+.hat-brim {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 72px;
+  height: 15px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.hat-pom {
+  position: absolute;
+  top: -5px;
+  right: 4px;
+  width: 19px;
+  height: 19px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 제목 */
+h1 {
+  margin: 8px 0 5px;
+  color: #bc4552;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.subtitle {
+  color: #9aabb7;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 27px;
+}
+
+/* 장식 */
+.decoration {
+  color: #c9dce8;
+  font-size: 14px;
+  letter-spacing: 9px;
+  margin-bottom: 18px;
+}
+
+/* 날짜 선택 */
+.date-box {
+  background: #f6f9fb;
+  border: 1px solid #e7edf1;
+  border-radius: 17px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.date-box label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #718795;
+  margin-bottom: 10px;
+}
+
+input[type="date"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #526773;
+  background: white;
+  border: 1px solid #dce6eb;
+  border-radius: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="date"]:focus {
+  border-color: #d77b83;
+  box-shadow: 0 0 0 3px rgba(215,123,131,0.1);
+}
+
+/* 급식 메뉴 영역 */
+.meal-box {
+  padding: 20px 16px;
+  background: linear-gradient(160deg, #fffafa, #f8fbfd);
+  border: 1px solid #f0e9e9;
+  border-radius: 20px;
+}
+
+.menu-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #b84d59;
+  margin: 0 0 17px;
+}
+
+.menu-title span {
+  color: #d3a3a6;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 메뉴 목록 */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #52616b;
+  box-shadow: 0 2px 5px rgba(100,130,150,0.04);
+  transition: transform 0.2s, background 0.2s;
+}
+
+li::before {
+  content: "❄";
+  color: #9abed0;
+  margin-right: 10px;
+  font-size: 13px;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  background: #fffafa;
+}
+
+/* 칼로리 */
+#calorie {
+  margin: 18px 0 0;
+  padding: 13px;
+  background: #fff;
+  border-radius: 12px;
+  color: #ba5360;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px dashed #edc9cd;
+}
+
+/* 안내 문구 */
+#message {
+  color: #8c9da7;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+/* 하단 장식 */
+.footer {
+  margin-top: 23px;
+  font-size: 12px;
+  color: #a5b4bd;
+  line-height: 1.8;
+}
+
+.footer span {
+  color: #c85b66;
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  body {
+    padding: 50px 14px 30px;
+  }
+
+  main {
+    padding: 32px 19px 25px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+}
+
+/* 눈 애니메이션을 원하지 않는 경우 */
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    animation: none;
+    display: none;
+  }
+
+  li {
+    transition: none;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="frame">
-    <!-- 산타 모자 -->
-    <svg class="hat" viewBox="0 0 120 100" aria-hidden="true">
-      <path d="M18 76 C25 30 60 4 88 18 C105 27 108 45 106 62 L88 45 L90 76 Z" fill="#c62832"/>
-      <rect x="10" y="70" width="90" height="
+
+<!-- 눈 생성 -->
+<div id="snow-container"></div>
+
+<main>
+
+  <!-- 산타 모자 -->
+  <div class="hat">
+    <div class="hat-top"></div>
+    <div class="hat-pom"></div>
+    <div class="hat-brim"></div>
+  </div>
+
+  <div class="decoration">✧ ❄ ✧ ❄ ✧</div>
+
+  <h1>당곡고등학교</h1>
+  <div class="subtitle">MERRY CHRISTMAS</div>
+
+  <div class="date-box">
+    <label for="date">❄ 오늘의 급식 날짜</label>
+    <input type="date" id="date">
+  </div>
+
+  <section class="meal-box">
+    <p class="menu-title">
+      🎄 TODAY'S LUNCH
+      <br>
+      <span>오늘의 점심 메뉴</span>
+    </p>
+
+    <div aria-live="polite">
+      <p id="message">급식 정보를 불러오는 중...</p>
+      <ul id="menu"></ul>
+      <p id="calorie"></p>
+    </div>
+  </section>
+
+  <div class="footer">
+    Have a warm and happy Christmas!<br>
+    <span>☃</span> 당곡고등학교 급식 안내 <span>☃</span>
+  </div>
+
+</main>
+
+<script>
+const API_URL =
+  "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+const dateInput = document.getElementById("date");
+const message = document.getElementById("message");
+const menuList = document.getElementById("menu");
+const calorie = document.getElementById("calorie");
+
+// 눈 내리기
+const snowContainer = document.getElementById("snow-container");
+
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 10 + 8) + "px";
+  snow.style.animationDuration = (Math.random() * 8 + 7) + "s";
+  snow.style.animationDelay = -(Math.random() * 15) + "s";
+
+  snowContainer.appendChild(snow);
+}
+
+// 한국 시간 기준 오늘 날짜
+function getKoreaToday() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const get = type =>
+    parts.find(part => part.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+// 알레르기 번호 제거
+function removeAllergy(name) {
+  return name.replace(/\s*\([\d.\s]+\)\s*$/, "").trim();
+}
+
+// 급식 불러오기
+async function loadMeal() {
+  const selected = dateInput.value;
+
+  menuList.replaceChildren();
+  calorie.textContent = "";
+
+  if (!selected) {
+    message.textContent = "날짜를 선택해 주세요. ❄";
+    return;
+  }
+
+  message.textContent = "❄ 맛있는 급식을 불러오는 중이에요...";
+
+  const params = new URLSearchParams({
+    Type: "json",
+    ATPT_OFCDC_SC_CODE: "B10",
+    SD_SCHUL_CODE: "7010073",
+    MMEAL_SC_CODE: "2",
+    MLSV_YMD: selected.replaceAll("-", "")
+  });
+
+  try {
+    const response = await fetch(`${API_URL}?${params}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (selected !== dateInput.value) return;
+
+    if (!data.mealServiceDietInfo) {
+      if (data.RESULT?.CODE === "INFO-200") {
+        message.textContent = "☃ 이날은 급식 정보가 없어요.";
+        return;
+      }
+
+      throw new Error(
+        data.RESULT?.MESSAGE || "알 수 없는 응답"
+      );
+    }
+
+    const meal = data.mealServiceDietInfo[1].row[0];
+
+    meal.DDISH_NM
+      .split(/<br\s*\/?>/i)
+      .map(removeAllergy)
+      .filter(name => name)
+      .forEach(name => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        menuList.appendChild(item);
+      });
+
+    message.textContent = "오늘도 맛있는 점심 먹어요! ♡";
+    calorie.textContent = `❄ 총 칼로리 : ${meal.CAL_INFO}`;
+
+  } catch (error) {
+    if (selected !== dateInput.value) return;
+
+    console.error(error);
+    message.textContent =
+      "급식을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+  }
+}
+
+dateInput.addEventListener("change", loadMeal);
+
+dateInput.value = getKoreaToday();
+loadMeal();
+</script>
+
+</body>
+</html>
