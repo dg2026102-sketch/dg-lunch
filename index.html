@@ -1,760 +1,86 @@
-```html
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>두근두근 급식실 🎄</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+// 두근두근 급식실 · 하트 투표 저장소
+// 시트 1행: 시각 | 날짜 | 메뉴
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 55px 18px;
-  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
-  color: #586779;
-  background: linear-gradient(145deg, #eaf7ff, #f7fbff, #fff3f5);
-  overflow-x: hidden;
-}
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  const callback = p.callback || "";
 
-/* 눈 내리는 효과 */
-.snow {
-  position: fixed;
-  top: -15px;
-  color: white;
-  font-size: 13px;
-  pointer-events: none;
-  z-index: 0;
-  animation: snowfall linear infinite;
-  text-shadow: 0 0 5px #c9e8ff;
-}
-
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10px) translateX(0);
-    opacity: 0;
-  }
-  15% { opacity: 0.9; }
-  100% {
-    transform: translateY(110vh) translateX(35px);
-    opacity: 0.2;
-  }
-}
-
-/* 전체 컨테이너 */
-.container {
-  position: relative;
-  z-index: 2;
-  max-width: 570px;
-  margin: 0 auto;
-}
-
-/* 상단 문구 */
-.top-label {
-  text-align: center;
-  color: #91b8d5;
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  margin-bottom: 13px;
-}
-
-/* 메인 카드 */
-.card {
-  position: relative;
-  background: rgba(255,255,255,0.9);
-  border: 1px solid #ffffff;
-  border-radius: 27px;
-  padding: 43px 27px 30px;
-  box-shadow: 0 12px 40px rgba(153,190,218,0.18);
-}
-
-/* 산타 모자 */
-.santa {
-  position: absolute;
-  top: -29px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-8deg);
-  font-size: 53px;
-  filter: drop-shadow(0 4px 3px rgba(100,120,150,0.12));
-}
-
-/* 제목 */
-h1 {
-  text-align: center;
-  font-size: 29px;
-  color: #718eae;
-  margin: 10px 0 8px;
-  letter-spacing: -1px;
-}
-
-.subtitle {
-  text-align: center;
-  font-size: 12px;
-  color: #b0c2d3;
-  letter-spacing: 1px;
-  margin-bottom: 27px;
-}
-
-/* 날짜 */
-#info {
-  text-align: center;
-  background: #f0f8ff;
-  border-radius: 13px;
-  padding: 13px 10px;
-  color: #83a8c9;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-
-/* 통계 영역 */
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.stat-box {
-  background: linear-gradient(135deg, #f2f9ff, #fff5f7);
-  border: 1px solid #edf4fa;
-  border-radius: 16px;
-  padding: 14px 10px;
-  text-align: center;
-}
-
-.stat-title {
-  color: #9aafc1;
-  font-size: 11px;
-  margin-bottom: 7px;
-  letter-spacing: 0.5px;
-}
-
-.stat-number {
-  font-size: 22px;
-  font-weight: 800;
-  color: #8ca9c5;
-}
-
-.stat-number small {
-  font-size: 12px;
-  font-weight: 500;
-}
-
-/* 인기 메뉴 */
-.popular {
-  display: none;
-  align-items: center;
-  gap: 12px;
-  background: linear-gradient(110deg, #fff8e8, #fff3f5);
-  border: 1px solid #f8e8cb;
-  border-radius: 17px;
-  padding: 14px;
-  margin-bottom: 20px;
-  animation: appear 0.5s ease;
-}
-
-.popular.show {
-  display: flex;
-}
-
-.popular-icon {
-  font-size: 29px;
-}
-
-.popular-title {
-  color: #c6a36e;
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 4px;
-  letter-spacing: 1px;
-}
-
-.popular-name {
-  color: #9d8668;
-  font-size: 15px;
-  font-weight: 800;
-  word-break: keep-all;
-}
-
-.popular-count {
-  color: #c1a77e;
-  font-size: 11px;
-  margin-top: 4px;
-}
-
-/* 메뉴 */
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 12px;
-  margin: 8px 0;
-  border-radius: 14px;
-  background: #fbfdff;
-  border: 1px solid #eff5fa;
-  transition: 0.2s;
-}
-
-.row:hover {
-  background: #f3f9ff;
-  transform: translateY(-2px);
-}
-
-.row span {
-  font-size: 14px;
-  font-weight: 600;
-  color: #718397;
-  line-height: 1.5;
-}
-
-.row.first {
-  background: #fffbf3;
-  border-color: #f8e8cb;
-}
-
-.rank {
-  font-size: 10px;
-  color: #c3a16c;
-  margin-right: 5px;
-  font-weight: 800;
-}
-
-/* 하트 버튼 */
-button {
-  flex-shrink: 0;
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 20px;
-  border: 1px solid #f9dfe7;
-  background: #fff2f5;
-  color: #e99bad;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:hover {
-  background: #ffe7ee;
-  transform: scale(1.06);
-}
-
-button:active {
-  transform: scale(0.95);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
-/* 하트 반짝임 */
-.heart-pop {
-  animation: heartPop 0.45s ease;
-}
-
-@keyframes heartPop {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.35); }
-  65% { transform: scale(0.9); }
-  100% { transform: scale(1); }
-}
-
-/* 알림 팝업 */
-#toast {
-  position: fixed;
-  left: 50%;
-  bottom: 28px;
-  transform: translate(-50%, 20px);
-  background: rgba(255,255,255,0.96);
-  color: #d78fa3;
-  border: 1px solid #f7dce5;
-  border-radius: 30px;
-  padding: 12px 21px;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 5px 20px rgba(180,150,170,0.16);
-  z-index: 20;
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.3s;
-  white-space: nowrap;
-}
-
-#toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* 반짝이는 하트 */
-.floating-heart {
-  position: fixed;
-  z-index: 15;
-  pointer-events: none;
-  font-size: 20px;
-  animation: floatHeart 1s ease-out forwards;
-}
-
-@keyframes floatHeart {
-  0% {
-    opacity: 1;
-    transform: translateY(0) scale(0.7);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-75px) scale(1.5);
-  }
-}
-
-/* 장식 */
-.decorations {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  font-size: 25px;
-  margin-top: 25px;
-  opacity: 0.8;
-}
-
-.footer {
-  text-align: center;
-  color: #a8bdce;
-  font-size: 11px;
-  margin-top: 20px;
-  letter-spacing: 1px;
-}
-
-/* 반짝이 */
-.sparkle {
-  position: absolute;
-  color: #b9d9f1;
-  font-size: 20px;
-  animation: twinkle 2s ease-in-out infinite alternate;
-}
-
-.s1 { top: 80px; left: -27px; }
-.s2 { top: 200px; right: -25px; animation-delay: 1s; }
-.s3 { bottom: 100px; left: -20px; animation-delay: .5s; }
-
-@keyframes twinkle {
-  from { opacity: .35; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1.2); }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 모바일 */
-@media (max-width: 480px) {
-  body {
-    padding: 48px 15px;
+  // JSONP 콜백 이름 검증
+  if (callback && !/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
+    return ContentService
+      .createTextOutput("잘못된 callback")
+      .setMimeType(ContentService.MimeType.TEXT);
   }
 
-  .card {
-    padding: 40px 18px 25px;
-  }
+  try {
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
 
-  h1 {
-    font-size: 25px;
-  }
+    // 하트 저장
+    if (p.menu) {
+      if (!/^\d{8}$/.test(p.date || "") ||
+          String(p.menu).length > 100) {
+        return output_({
+          ok: false,
+          error: "날짜나 메뉴 형식이 맞지 않습니다."
+        }, callback);
+      }
 
-  .row span {
-    font-size: 13px;
-  }
-}
+      const now = Utilities.formatDate(
+        new Date(),
+        "Asia/Seoul",
+        "yyyy-MM-dd HH:mm:ss"
+      );
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-</style>
-</head>
+      // 앞에 작은따옴표를 붙이지 않고 저장
+      sh.appendRow([now, String(p.date), String(p.menu)]);
 
-<body>
-
-<div id="snow-container"></div>
-<div id="toast"></div>
-
-<div class="container">
-
-  <span class="sparkle s1">✧</span>
-  <span class="sparkle s2">✦</span>
-  <span class="sparkle s3">✧</span>
-
-  <div class="top-label">
-    ❄ MERRY CHRISTMAS ❄
-  </div>
-
-  <main class="card">
-
-    <div class="santa">🎅🏻</div>
-
-    <h1>두근두근 급식실</h1>
-
-    <div class="subtitle">
-      SWEET WINTER LUNCH
-    </div>
-
-    <p id="info">오늘 메뉴를 불러오는 중…</p>
-
-    <!-- 오늘의 통계 -->
-    <div class="stats">
-      <div class="stat-box">
-        <div class="stat-title">💗 오늘의 전체 하트</div>
-        <div class="stat-number" id="totalHearts">0<small> 개</small></div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-title">🍽 오늘의 메뉴 수</div>
-        <div class="stat-number" id="menuCount">0<small> 개</small></div>
-      </div>
-    </div>
-
-    <!-- 인기 메뉴 -->
-    <div class="popular" id="popular">
-      <div class="popular-icon">👑</div>
-      <div>
-        <div class="popular-title">TODAY'S BEST MENU</div>
-        <div class="popular-name" id="popularName"></div>
-        <div class="popular-count" id="popularCount"></div>
-      </div>
-    </div>
-
-    <div id="menus"></div>
-
-  </main>
-
-  <div class="decorations">
-    <span>🎄</span>
-    <span>❄️</span>
-    <span>🎁</span>
-    <span>☃️</span>
-    <span>⭐</span>
-  </div>
-
-  <div class="footer">
-    HAVE A LOVELY CHRISTMAS ♡
-  </div>
-
-</div>
-
-<script>
-  // 구글 시트 웹 앱 주소
-  const SHEET_URL = "https://script.google.com/macros/s/AKfycbySUbBFToD3jsU1AIcMIFmnDphU7LFLleRFwXsKytQLnT6v8gWF4nXde-ndh2m8SiSL/exec";
-
-  // 기존 시트 연결 함수
-  async function callSheet(values) {
-    const notice = document.getElementById("sheetNotice") || document.createElement("p");
-    notice.id = "sheetNotice";
-    notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
-    document.body.prepend(notice);
-    if (values.menu) { notice.textContent = ""; document.body.inert = true; }
-    let result;
-    try {
-      result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
-    } catch (e) {
-      result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+      return output_({ ok: true }, callback);
     }
-    if (values.menu) document.body.inert = false;
-    if (!result.ok) notice.textContent = "⚠️ " + result.error;
-    return { counts: {}, ...result };
-  }
 
-  const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
-  const DAY = 24 * 60 * 60 * 1000;
+    // 하트 개수 불러오기
+    const counts = {};
+    const lastRow = sh.getLastRow();
 
-  const ymd = date =>
-    date.toLocaleDateString("sv-SE", {
-      timeZone: "Asia/Seoul"
-    }).replaceAll("-", "");
+    if (lastRow >= 2) {
+      const rows = sh.getRange(2, 1, lastRow - 1, 3).getValues();
 
-  // 눈 생성
-  function makeSnow() {
-    const container = document.getElementById("snow-container");
+      rows.forEach(function(row) {
+        const date = String(row[1]).replace(/^'/, "");
+        const menu = String(row[2]).replace(/^'/, "");
 
-    for (let i = 0; i < 35; i++) {
-      const snow = document.createElement("div");
-      snow.className = "snow";
-      snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+        if (!/^\d{8}$/.test(date)) return;
 
-      snow.style.left = Math.random() * 100 + "vw";
-      snow.style.animationDuration = (7 + Math.random() * 10) + "s";
-      snow.style.animationDelay = (-Math.random() * 15) + "s";
-      snow.style.fontSize = (7 + Math.random() * 10) + "px";
-
-      container.appendChild(snow);
-    }
-  }
-
-  makeSnow();
-
-  // 알림 표시
-  let toastTimer;
-
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 1800);
-  }
-
-  // 하트 반짝임 효과
-  function heartEffect(button) {
-    const rect = button.getBoundingClientRect();
-
-    const heart = document.createElement("div");
-    heart.className = "floating-heart";
-    heart.textContent = "💗";
-    heart.style.left = (rect.left + rect.width / 2) + "px";
-    heart.style.top = rect.top + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 1000);
-
-    button.classList.remove("heart-pop");
-    void button.offsetWidth;
-    button.classList.add("heart-pop");
-  }
-
-  // 급식 불러오기
-  async function getMeal() {
-    for (let week = 0; week < 15; week++) {
-      const end = new Date(Date.now() - 7 * week * DAY);
-
-      const params = new URLSearchParams({
-        Type: "json",
-        ATPT_OFCDC_SC_CODE: "B10",
-        SD_SCHUL_CODE: "7010073",
-        MMEAL_SC_CODE: "2",
-        MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
-        MLSV_TO_YMD: ymd(end),
+        if (!p.date || date === String(p.date)) {
+          counts[menu] = (counts[menu] || 0) + 1;
+        }
       });
-
-      const data = await (await fetch(NEIS + "?" + params)).json();
-
-      if (!data.mealServiceDietInfo) continue;
-
-      const row = data.mealServiceDietInfo[1].row.at(-1);
-
-      const menus = row.DDISH_NM
-        .split("<br/>")
-        .map(item => item.replace(/\([0-9.\s]*\)/g, "").trim())
-        .filter(item => item);
-
-      return {
-        day: row.MLSV_YMD,
-        menus: menus
-      };
     }
 
-    return null;
+    return output_({
+      ok: true,
+      counts: counts
+    }, callback);
+
+  } catch (error) {
+    return output_({
+      ok: false,
+      error: String(error)
+    }, callback);
+  }
+}
+
+// JSON 또는 JSONP 응답
+function output_(data, callback) {
+  const json = JSON.stringify(data);
+
+  if (callback) {
+    return ContentService
+      .createTextOutput(callback + "(" + json + ");")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
 
-  // 날짜 안내
-  function label(day) {
-    const date =
-      `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
-
-    return day === ymd(new Date())
-      ? `오늘(${date}) 점심입니다.`
-      : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
-  }
-
-  let hearts = {};
-  let currentMenus = [];
-  let currentDay = "";
-
-  // 통계 및 인기 메뉴 업데이트
-  function updateStats() {
-    const entries = currentMenus.map(menu => ({
-      menu,
-      count: Number(hearts[menu]) || 0
-    }));
-
-    const total = entries.reduce((sum, item) => sum + item.count, 0);
-
-    document.getElementById("totalHearts").innerHTML =
-      `${total}<small> 개</small>`;
-
-    document.getElementById("menuCount").innerHTML =
-      `${currentMenus.length}<small> 개</small>`;
-
-    const popular = document.getElementById("popular");
-
-    if (entries.length === 0 || total === 0) {
-      popular.classList.remove("show");
-      return;
-    }
-
-    const highest = Math.max(...entries.map(item => item.count));
-    const winners = entries.filter(item => item.count === highest);
-
-    document.getElementById("popularName").textContent =
-      winners.length > 1
-        ? winners.map(item => item.menu).join(" · ")
-        : winners[0].menu;
-
-    document.getElementById("popularCount").textContent =
-      `하트 ${highest}개 · ${winners.length > 1 ? "공동 1위!" : "오늘의 인기 메뉴!"}`;
-
-    popular.classList.add("show");
-  }
-
-  // 하트 수 불러오기
-  async function loadHearts() {
-    const result = await callSheet({
-      date: currentDay
-    });
-
-    if (!result.ok) return false;
-
-    hearts = result.counts || {};
-    return true;
-  }
-
-  // 하트 저장
-  async function addHeart(menu, button) {
-    if (document.body.inert || button.disabled) return;
-
-    button.disabled = true;
-
-    try {
-      const result = await callSheet({
-        date: currentDay,
-        menu: menu
-      });
-
-      if (!result.ok) {
-        showToast("하트 저장에 실패했어요. 다시 시도해 주세요.");
-        return;
-      }
-
-      heartEffect(button);
-
-      const updated = await callSheet({
-        date: currentDay
-      });
-
-      if (!updated.ok) {
-        showToast("하트는 저장했지만 숫자를 불러오지 못했어요.");
-        return;
-      }
-
-      hearts = updated.counts || {};
-
-      draw(currentMenus);
-
-      showToast("소중한 하트가 저장되었어요! 💗");
-
-    } catch (error) {
-      console.error("하트 저장 오류:", error);
-      showToast("잠시 후 다시 시도해 주세요.");
-    } finally {
-      if (!document.body.inert) {
-        button.disabled = false;
-      }
-    }
-  }
-
-  // 메뉴 그리기
-  function draw(menus) {
-    const box = document.getElementById("menus");
-
-    box.innerHTML = "";
-
-    const highest = Math.max(
-      0,
-      ...menus.map(menu => Number(hearts[menu]) || 0)
-    );
-
-    for (const menu of menus) {
-      const count = Number(hearts[menu]) || 0;
-      const isFirst = highest > 0 && count === highest;
-
-      const row = document.createElement("div");
-      row.className = isFirst ? "row first" : "row";
-
-      const name = document.createElement("span");
-
-      if (isFirst) {
-        const rank = document.createElement("span");
-        rank.className = "rank";
-        rank.textContent = "👑 BEST";
-        name.appendChild(rank);
-      }
-
-      name.appendChild(document.createTextNode(menu));
-
-      const button = document.createElement("button");
-      button.textContent = `♡ ${count}`;
-
-      button.onclick = () => addHeart(menu, button);
-
-      row.append(name, button);
-      box.append(row);
-    }
-
-    updateStats();
-  }
-
-  // 처음 실행
-  async function init() {
-    const info = document.getElementById("info");
-
-    try {
-      const meal = await getMeal();
-
-      if (!meal) {
-        info.textContent = "급식을 찾지 못했습니다.";
-        return;
-      }
-
-      currentDay = meal.day;
-      currentMenus = meal.menus;
-
-      info.textContent =
-        label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
-
-      const success = await loadHearts();
-
-      if (!success) {
-        info.textContent =
-          "시트에서 하트 수를 불러오지 못했습니다. 연결 상태를 확인해 주세요.";
-      }
-
-      draw(currentMenus);
-
-    } catch (error) {
-      console.error(error);
-      info.textContent =
-        "나이스에 연결하지 못했습니다. 잠시 뒤 새로고침하세요.";
-    }
-  }
-
-  init();
-</script>
-
-</body>
-</html>
-```
+  return ContentService
+    .createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}
